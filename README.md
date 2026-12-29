@@ -1,7 +1,9 @@
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <img src="./assets/header-light.svg" width="100%" alt="Álvaro Kumaira, software engineer and tech lead. A career shown as a code diff: in 2017, five years in a law firm; from 2023, AI agents, DevSecOps and integrations.">
 </picture>
+</p>
 
 I'm a software engineer and tech lead in Belo Horizonte, Brazil. I build AI agents that work on real business systems, and I run the cloud infrastructure that keeps software secure in production.
 
@@ -39,10 +41,12 @@ I design, secure and monitor the AWS infrastructure of a platform being built to
 
 ### Activity
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
   <img src="./assets/activity-light.svg" width="100%" alt="Bar chart of my GitHub contributions per week over the last year, updated daily.">
 </picture>
+</p>
 
 ### Get in touch
 

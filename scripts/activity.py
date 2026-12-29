@@ -113,12 +113,14 @@ def draw(total, days, theme):
     bar_right = LEFT + at * step + BAR
     label_x = max(bar_right, LEFT + label_width)
 
-    headline = f"{total:,}"
+    # The API can count slightly fewer private contributions than the profile page,
+    # so the headline is rounded down to the nearest hundred.
+    headline = f"{total // 100 * 100:,}+" if total >= 100 else str(total)
     headline_width = len(headline) * FONT["advance"] * 60 / FONT["unitsPerEm"]
     used = sorted({c for c in headline + label + f"{active} active days" + "contributions in the last year"
                    + "JanFebMarAprMayJunJulAugSepOctNovDec" if c != " "})
     defs = "".join(f'<path id="g{ord(c)}" d="{FONT["glyphs"][c]}"/>' for c in used)
-    summary = (f"{total:,} contributions in the last year, on {active} active days. "
+    summary = (f"{headline} contributions in the last year, on {active} active days. "
                f"The busiest week had {peak}.")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-labelledby="t d">
